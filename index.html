@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>संस्कृत प्रायोगिकम् - Sanskrit Practical</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --deep-red: #8B0000;
+            --saffron: #FF9933;
+            --cream: #FFF8DC;
+            --dark-brown: #3E2723;
+            --orange: #FF6B35;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #1a0d00 0%, #4a1a0a 50%, #1a0d00 100%);
+            color: var(--cream);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 153, 51, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ornamental-border {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .border-top {
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(90deg, 
+                var(--gold) 0%, var(--saffron) 25%, var(--gold) 50%, var(--saffron) 75%, var(--gold) 100%);
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .border-bottom {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(90deg, 
+                var(--gold) 0%, var(--saffron) 25%, var(--gold) 50%, var(--saffron) 75%, var(--gold) 100%);
+            box-shadow: 0 -2px 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .border-left {
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 20px;
+            background: linear-gradient(180deg, 
+                var(--gold) 0%, var(--saffron) 25%, var(--gold) 50%, var(--saffron) 75%, var(--gold) 100%);
+            box-shadow: 2px 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .border-right {
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 20px;
+            background: linear-gradient(180deg, 
+                var(--gold) 0%, var(--saffron) 25%, var(--gold) 50%, var(--saffron) 75%, var(--gold) 100%);
+            box-shadow: -2px 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .corner-ornament {
+            position: fixed;
+            width: 80px;
+            height: 80px;
+            pointer-events: none;
+            z-index: 1001;
+        }
+
+        .corner-ornament::before {
+            content: '❋';
+            position: absolute;
+            font-size: 50px;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .corner-tl { top: 10px; left: 10px; }
+        .corner-tr { top: 10px; right: 10px; }
+        .corner-bl { bottom: 10px; left: 10px; }
+        .corner-br { bottom: 10px; right: 10px; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: var(--gold);
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.6), 0 4px 20px rgba(0, 0, 0, 0.8);
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .main-title::before,
+        .main-title::after {
+            content: '॰';
+            position: absolute;
+            font-size: 2rem;
+            color: var(--saffron);
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .main-title::before {
+            left: -60px;
+        }
+
+        .main-title::after {
+            right: -60px;
+        }
+
+        .student-info {
+            background: rgba(212, 175, 55, 0.1);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(212, 175, 55, 0.3);
+        }
+
+        .student-info p {
+            font-size: 1.3rem;
+            margin: 8px 0;
+            color: var(--cream);
+            font-weight: 600;
+        }
+
+        .section {
+            background: linear-gradient(135deg, rgba(62, 39, 35, 0.6) 0%, rgba(74, 26, 10, 0.4) 100%);
+            border: 3px solid var(--gold);
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 60px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: fadeInUp 1s ease-out;
+            animation-fill-mode: both;
+            overflow: hidden;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.2s; }
+        .section:nth-child(2) { animation-delay: 0.4s; }
+        .section:nth-child(3) { animation-delay: 0.6s; }
+        .section:nth-child(4) { animation-delay: 0.8s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--gold), var(--saffron), var(--gold));
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .section:hover::before {
+            opacity: 0.3;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--saffron);
+            margin-bottom: 35px;
+            text-align: center;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(255, 153, 51, 0.5);
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .shlok {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 5px solid var(--gold);
+            padding: 35px;
+            margin: 30px 0;
+            border-radius: 10px;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .shlok:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
+            border-left-width: 8px;
+        }
+
+        .shlok-text {
+            font-size: 1.8rem;
+            line-height: 2.2;
+            color: var(--cream);
+            font-weight: 400;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .shlok-meaning {
+            font-size: 1.2rem;
+            color: #d4af37;
+            font-weight: 600;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 30px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--deep-red) 0%, #a31a1a 100%);
+            color: var(--gold);
+            padding: 20px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        td {
+            padding: 18px;
+            font-size: 1.3rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--cream);
+            transition: all 0.3s ease;
+        }
+
+        tr:hover td {
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .dhatu-name {
+            font-size: 2rem;
+            color: var(--saffron);
+            font-weight: 700;
+            margin: 40px 0 20px 0;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(255, 153, 51, 0.4);
+        }
+
+        .decorative-symbol {
+            text-align: center;
+            font-size: 3rem;
+            color: var(--gold);
+            margin: 40px 0;
+            opacity: 0.6;
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 60px;
+            color: var(--gold);
+            font-size: 1.2rem;
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .image-decoration {
+            width: 100%;
+            max-width: 500px;
+            margin: 40px auto;
+            display: block;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.3);
+            transition: box-shadow 0.3s ease, transform 0.25s ease;
+            will-change: transform;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Increased top spacing for the second section's image so it doesn't overlap text */
+        .section:nth-of-type(2) .image-decoration {
+            margin-top: 80px;
+        }
+
+        /* Hover effect kept but handled by JS (JS will combine translateY + scale + rotate) */
+        .image-decoration:hover {
+            box-shadow: 0 25px 70px rgba(212, 175, 55, 0.45);
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .main-title::before,
+            .main-title::after {
+                display: none;
+            }
+            
+            .section {
+                padding: 30px 20px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .shlok-text {
+                font-size: 1.4rem;
+            }
+
+            /* reduce extra top spacing on small screens */
+            .section:nth-of-type(2) .image-decoration {
+                margin-top: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ornamental-border border-top"></div>
+    <div class="ornamental-border border-bottom"></div>
+    <div class="ornamental-border border-left"></div>
+    <div class="ornamental-border border-right"></div>
+    
+    <div class="corner-ornament corner-tl"></div>
+    <div class="corner-ornament corner-tr"></div>
+    <div class="corner-ornament corner-bl"></div>
+    <div class="corner-ornament corner-br"></div>
+
+    <div class="container">
+        <header>
+            <h1 class="main-title">संस्कृत प्रायोगिकम्</h1>
+            <div class="student-info">
+                <p>नाम (Name): <strong>Siddhant Jha</strong></p>
+                <p>कक्षा (Class): <strong>9</strong></p>
+                <p>क्रमांकः (Roll No): <strong>9014</strong></p>
+            </div>
+        </header>
+
+        <!-- Shlokas Section -->
+        <section class="section">
+            <h2 class="section-title">श्लोकाः (Shlokas)</h2>
+            
+            <img src="https://dn720002.ca.archive.org/0/items/SanskritManuscript18jj/SanskritManuscript.jpg" alt="Sanskrit Manuscript" class="image-decoration">
+            
+            <div class="shlok">
+                <div class="shlok-text">
+                    योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय।<br>
+                    सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते॥
+                </div>
+                <div class="shlok-meaning">
+                    <strong>अर्थः (Meaning):</strong> Be steadfast in yoga, O Arjuna. Perform your duty and abandon all attachment to success or failure. Such evenness of mind is called yoga.
+                    <br><strong>स्रोतः (Source):</strong> भगवद्गीता २.४८ (Bhagavad Gita 2.48)
+                </div>
+            </div>
+
+            <div class="decorative-symbol">❈</div>
+
+            <div class="shlok">
+                <div class="shlok-text">
+                    विद्या ददाति विनयं विनयाद् याति पात्रताम्।<br>
+                    पात्रत्वात् धनमाप्नोति धनात् धर्मं ततः सुखम्॥
+                </div>
+                <div class="shlok-meaning">
+                    <strong>अर्थः (Meaning):</strong> Knowledge gives discipline, from discipline comes worthiness, from worthiness one gets wealth, from wealth comes dharma and then happiness.
+                    <br><strong>स्रोतः (Source):</strong> हितोपदेशः (Hitopadesh)
+                </div>
+            </div>
+        </section>
+
+        <!-- Dhatu Roop Section -->
+        <section class="section">
+            <h2 class="section-title">धातुरूपाणि (Dhatu Roopa - Verb Conjugations)</h2>
+            
+            <img src="https://img.freepik.com/premium-vector/sanskrit-language-with-classical-background-sanskrit-is-sacred-language-hinduism_616731-325.jpg" alt="Ancient Sanskrit Text" class="image-decoration">
+
+            <div class="dhatu-name">१. भू धातुः - लट् लकारः (Present Tense)</div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>पुरुषः (Person)</th>
+                            <th>एकवचनम् (Singular)</th>
+                            <th>द्विवचनम् (Dual)</th>
+                            <th>बहुवचनम् (Plural)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>प्रथमपुरुषः</strong></td>
+                            <td>भवति</td>
+                            <td>भवतः</td>
+                            <td>भवन्ति</td>/tr>
+                        <tr>
+                            <td><strong>मध्यमपुरुषः</strong></td>
+                            <td>भवसि</td>
+                            <td>भवथः</td>
+                            <td>भवथ</td>
+                        </tr>
+                        <tr>
+                            <td><strong>उत्तमपुरुषः</strong></td>
+                            <td>भवामि</td>
+                            <td>भवावः</td>
+                            <td>भवामः</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="decorative-symbol">✦</div>
+
+            <div class="dhatu-name">२. गम् धातुः - लृट् लकारः (Future Tense)</div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>पुरुषः (Person)</th>
+                            <th>एकवचनम् (Singular)</th>
+                            <th>द्विवचनम् (Dual)</th>
+                            <th>बहुवचनम् (Plural)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>प्रथमपुरुषः</strong></td>
+                            <td>गमिष्यति</td>
+                            <td>गमिष्यतः</td>
+                            <td>गमिष्यन्ति</td>
+                        </tr>
+                        <tr>
+                            <td><strong>मध्यमपुरुषः</strong></td>
+                            <td>गमिष्यसि</td>
+                            <td>गमिष्यथः</td>
+                            <td>गमिष्यथ</td>
+                        </tr>
+                        <tr>
+                            <td><strong>उत्तमपुरुषः</strong></td>
+                            <td>गमिष्यामि</td>
+                            <td>गमिष्यावः</td>
+                            <td>गमिष्यामः</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="decorative-symbol">✦</div>
+
+            <div class="dhatu-name">३. पठ् धातुः - लङ् लकारः (Past Tense)</div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>पुरुषः (Person)</th>
+                            <th>एकवचनम् (Singular)</th>
+                            <th>द्विवचनम् (Dual)</th>
+                            <th>बहुवचनम् (Plural)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>प्रथमपुरुषः</strong></td>
+                            <td>अपठत्</td>
+                            <td>अपठताम्</td>
+                            <td>अपठन्</td>
+                        </tr>
+                        <tr>
+                            <td><strong>मध्यमपुरुषः</strong></td>
+                            <td>अपठः</td>
+                            <td>अपठतम्</td>
+                            <td>अपठत</td>
+                        </tr>
+                        <tr>
+                            <td><strong>उत्तमपुरुषः</strong></td>
+                            <td>अपठम्</td>
+                            <td>अपठाव</td>
+                            <td>अपठाम</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Shabda Roop Section -->
+        <section class="section">
+            <h2 class="section-title">शब्दरूपम् (Shabda Roop - Noun Declension)</h2>
+            
+            <img src="https://i.pinimg.com/736x/56/a0/9f/56a09fe46a15e46d274f92425c0870e7.jpg" alt="Sanskrit Calligraphy" class="image-decoration">
+            
+            <div class="dhatu-name">राम शब्दः (अकारान्त पुल्लिङ्गम्)</div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>विभक्तिः (Case)</th>
+                            <th>एकवचनम् (Singular)</th>
+                            <th>द्विवचनम् (Dual)</th>
+                            <th>बहुवचनम् (Plural)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>प्रथमा</strong></td>
+                            <td>रामः</td>
+                            <td>रामौ</td>
+                            <td>रामाः</td>
+                        </tr>
+                        <tr>
+                            <td><strong>द्वितीया</strong></td>
+                            <td>रामम्</td>
+                            <td>रामौ</td>
+                            <td>रामान्</td>
+                        </tr>
+                        <tr>
+                            <td><strong>तृतीया</strong></td>
+                            <td>रामेण</td>
+                            <td>रामाभ्याम्</td>
+                            <td>रामैः</td>
+                        </tr>
+                        <tr>
+                            <td><strong>चतुर्थी</strong></td>
+                            <td>रामाय</td>
+                            <td>रामाभ्याम्</td>
+                            <td>रामेभ्यः</td>
+                        </tr>
+                        <tr>
+                            <td><strong>पञ्चमी</strong></td>
+                            <td>रामात्</td>
+                            <td>रामाभ्याम्</td>
+                            <td>रामेभ्यः</td>
+                        </tr>
+                        <tr>
+                            <td><strong>षष्ठी</strong></td>
+                            <td>रामस्य</td>
+                            <td>रामयोः</td>
+                            <td>रामाणाम्</td>
+                        </tr>
+                        <tr>
+                            <td><strong>सप्तमी</strong></td>
+                            <td>रामे</td>
+                            <td>रामयोः</td>
+                            <td>रामेषु</td>
+                        </tr>
+                        <tr>
+                            <td><strong>सम्बोधन</strong></td>
+                            <td>हे राम</td>
+                            <td>हे रामौ</td>
+                            <td>हे रामाः</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            <div class="decorative-symbol">ॐ</div>
+            <p>सा विद्या या विमुक्तये</p>
+            <p style="margin-top: 10px; font-size: 1rem; opacity: 0.8;">(That is true knowledge which leads to liberation)</p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scroll animation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Parallax effect for images (reworked to prevent overlap)
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const images = document.querySelectorAll('.image-decoration');
+            images.forEach((img, index) => {
+                // much gentler speed, and clamped to avoid large negative shifts
+                const baseSpeed = 0.12; // reduced from 0.5
+                const multiplier = (index + 1) * 0.04; // small per-image multiplier
+                const maxShift = 40; // px
+                let yPos = -(scrolled * baseSpeed) * multiplier;
+                // clamp
+                if (yPos > maxShift) yPos = maxShift;
+                if (yPos < -maxShift) yPos = -maxShift;
+
+                // preserve hover effect by detecting :hover and combining transforms
+                const isHover = img.matches(':hover');
+                const scale = isHover ? 1.05 : 1;
+                const rotate = isHover ? 2 : 0;
+
+                img.style.transform = `translateY(${yPos}px) scale(${scale}) rotate(${rotate}deg)`;
+            });
+        });
+
+        // Add entrance animation observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
